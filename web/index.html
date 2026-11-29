@@ -18,8 +18,13 @@
 // The theme is set before anything is drawn, so a light page never flashes dark or the reverse.
 (function () {
     // Dark unless another has been chosen; "system" follows the phone.
+    // A "system" saved before dark became the default was never chosen, and is not kept.
     var theme = 'dark';
-    try { theme = JSON.parse(localStorage.getItem('settings') || '{}').theme || 'dark'; } catch (e) {}
+    try {
+        var saved = JSON.parse(localStorage.getItem('settings') || '{}');
+        theme = saved.theme || 'dark';
+        if (theme === 'system' && !(saved.web >= 2)) theme = 'dark';
+    } catch (e) {}
     if (theme !== 'light' && theme !== 'dark') {
         theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     }

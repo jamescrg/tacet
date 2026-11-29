@@ -10,6 +10,8 @@ import {
 export const THEMES = ['system', 'light', 'dark'];
 /** Dark until another is chosen. (The Android app begins on "system".) */
 const DEFAULT_THEME = 'dark';
+/** Marks settings saved since dark became the default; the rest of the shape is the Android app's. */
+const WEB_SETTINGS = 2;
 
 /** How progress is drawn: a plain ring, a painted ensō, a round of beads, or one of the pictures. */
 export const RING_STYLES = ['plain', 'enso', 'beads', 'incense', 'labyrinth', 'candle', 'moon', 'kaleidoscope'];
@@ -200,6 +202,7 @@ export function save() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
             version: 3,
+            web: WEB_SETTINGS,
             theme: state.theme,
             chimeVolume: state.chimeVolume,
             keepScreenOn: state.keepScreenOn,
@@ -219,6 +222,8 @@ function load() {
     const clamp = (x, lo, hi) => Math.min(Math.max(x, lo), hi);
 
     state.theme = THEMES.includes(json.theme) ? json.theme : DEFAULT_THEME;
+    // Settings saved before dark became the default all say "system", chosen or not.
+    if (state.theme === 'system' && !(json.web >= WEB_SETTINGS)) state.theme = DEFAULT_THEME;
     state.chimeVolume = clamp(number(json.chimeVolume, 0.8), 0, 1);
     state.keepScreenOn = json.keepScreenOn === true;
     state.ringOnly = json.ringOnly === true;
