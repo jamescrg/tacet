@@ -340,14 +340,15 @@ button:focus-visible,
     background: var(--modal-bg);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(6.25%);
+    --drift: 6.25%;
+    transform: translateY(var(--drift));
     transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
 }
 
 .page.open {
     opacity: 1;
     visibility: visible;
-    transform: none;
+    --drift: 0%;
     transition: opacity 0.25s, transform 0.25s;
 }
 
@@ -590,7 +591,7 @@ button:focus-visible,
 
 /* A small phone, or a phone whose browser takes some of the screen for its own bars: the rows
    and the spaces between them draw in a little. */
-@media (max-height: 700px) {
+@media (max-height: 700px) and (max-width: 699.98px), (max-height: 519.98px) {
     #screen {
         padding-bottom: calc(16px + var(--safe-bottom));
     }
@@ -619,9 +620,11 @@ button:focus-visible,
 
 /* ── Larger screens ───────────────────────────────────────────── */
 
-/* On a tablet or a desktop the app keeps a phone's proportions: a narrow column of a
-   phone's height in the middle of the window, for the timer and for the pages alike. */
-@media (min-width: 700px) and (min-height: 600px) {
+/* On a tablet or a desktop the app is a phone's screen in the middle of the window, for the
+   timer and for the pages alike: a phone's width and height, and where the window is shorter
+   than that, the whole of it made smaller in proportion (--scale, set from the script in the
+   page's head), never squeezed. */
+@media (min-width: 700px) and (min-height: 520px) {
     :root {
         --column: 400px;
         --tall: 780px;
@@ -630,25 +633,36 @@ button:focus-visible,
     body {
         display: flex;
         align-items: center;
+        justify-content: center;
         min-height: 100vh;
         min-height: 100dvh;
     }
 
+    /* Made smaller, it still takes up its full height in the page: the margins give that back. */
     #screen {
-        width: 100%;
-        max-width: var(--column);
-        min-height: min(100vh, var(--tall));
-        min-height: min(100dvh, var(--tall));
+        flex: none;
+        width: var(--column);
+        max-width: none;
+        height: var(--tall);
+        min-height: 0;
+        margin: calc(var(--tall) * (var(--scale, 1) - 1) / 2) 0;
+        transform: scale(var(--scale, 1));
     }
 
+    .ring-box {
+        width: min(80%, 320px);
+    }
+
+    /* The page itself is the phone's screen; its colour is carried out to the window's edges. */
     .page {
-        padding-top: max(24px, calc((100vh - var(--tall)) / 2 + 24px));
-        padding-bottom: max(24px, calc((100vh - var(--tall)) / 2 + 24px));
-    }
-
-    /* The column less the timer's side padding, so the pages line up with it. */
-    .page > * {
-        max-width: calc(var(--column) - 32px);
+        inset: auto;
+        left: 50%;
+        top: 50%;
+        width: var(--column);
+        height: var(--tall);
+        padding: 24px 16px;
+        box-shadow: 0 0 0 200vmax var(--modal-bg);
+        transform: translate(-50%, -50%) scale(var(--scale, 1)) translateY(var(--drift));
     }
 }
 
@@ -656,6 +670,6 @@ button:focus-visible,
     .page,
     .page.open {
         transition: none;
-        transform: none;
+        --drift: 0%;
     }
 }

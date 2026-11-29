@@ -29,6 +29,14 @@
         theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     }
     document.documentElement.dataset.theme = theme;
+
+    // On a large screen the app is a phone's screen, 780 high, in the middle of the window; in
+    // a shorter window it is made smaller to fit, with a little room above and below.
+    function fit() {
+        document.documentElement.style.setProperty('--scale', Math.min(1, (window.innerHeight - 24) / 780));
+    }
+    fit();
+    window.addEventListener('resize', fit);
 })();
 </script>
 <script type="module" src="js/app.js"></script>
