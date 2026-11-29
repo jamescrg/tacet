@@ -173,9 +173,12 @@ button:focus-visible,
 }
 
 .ring-box {
+    /* Everything on the screen but the picture: on a short screen the picture gives up room,
+       so that the whole app shows without scrolling. */
+    --rest: calc(400px + var(--safe-top) + var(--safe-bottom));
     position: relative;
-    width: 80%;
-    max-width: 320px;
+    width: min(80%, 320px, max(170px, 100vh - var(--rest)));
+    width: min(80%, 320px, max(170px, 100dvh - var(--rest)));
     aspect-ratio: 1;
     margin: 24px 0;
 }
@@ -581,6 +584,37 @@ button:focus-visible,
     font-size: 18px;
     opacity: 0.7;
     pointer-events: none;
+}
+
+/* ── Short screens ────────────────────────────────────────────── */
+
+/* A small phone, or a phone whose browser takes some of the screen for its own bars: the rows
+   and the spaces between them draw in a little. */
+@media (max-height: 700px) {
+    #screen {
+        padding-bottom: calc(16px + var(--safe-bottom));
+    }
+
+    .top {
+        margin-top: 0;
+    }
+
+    .ring-box {
+        --rest: calc(328px + var(--safe-top) + var(--safe-bottom));
+        margin: 12px 0;
+    }
+
+    .controls {
+        gap: 12px;
+    }
+
+    .card {
+        padding: 4px;
+    }
+
+    .button.big {
+        min-height: 56px;
+    }
 }
 
 /* ── Larger screens ───────────────────────────────────────────── */

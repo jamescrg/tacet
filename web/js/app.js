@@ -216,9 +216,14 @@ function render(dt) {
     // painted rings are much thicker than the plain one.
     const text = formatTime(remainingAt(t, now));
     const long = text.length > 5;
-    if (shown.text !== text || shown.style !== style) {
+    // On a short screen the picture is smaller than a phone's usual, and the time in it with it.
+    const box = ringBox.clientWidth;
+    const scale = Math.min(1, box / 280);
+    if (shown.text !== text || shown.style !== style || shown.scale !== scale) {
         timeIn.textContent = text;
-        timeIn.style.fontSize = style === 'plain' ? (long ? '58px' : '72px') : (long ? '50px' : '62px');
+        const size = style === 'plain' ? (long ? 58 : 72) : (long ? 50 : 62);
+        timeIn.style.fontSize = `${Math.round(size * scale)}px`;
+        shown.scale = scale;
         timeAboveSpans.forEach((span) => { span.textContent = text; });
         timeAbove.classList.toggle('long', long);
         shown.text = text;
@@ -236,7 +241,6 @@ function render(dt) {
     if (smokeFade.value > 0) smokeTime += dt;
 
     const dpr = density();
-    const box = ringBox.clientWidth;
     if (shown.alpha !== pictureFade.value) {
         picture.style.opacity = backdrop.style.opacity = shown.alpha = pictureFade.value;
     }
