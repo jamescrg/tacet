@@ -27,7 +27,8 @@ Chime samples are CC0 (public domain) from [Freesound.org](https://freesound.org
 - Bright Bowl: [mttvn](https://freesound.org/people/mttvn/sounds/535950/)
 - Keisu: our own recording of a Japanese bronze keisu (a spare take, not used by the app, is in `extras/`)
 - Deep Bowl: [Rimych](https://freesound.org/people/Rimych/sounds/616335/)
-- Chapel Bell: [JakobGille](https://freesound.org/people/JakobGille/sounds/693772/)
+- Chapel Bell: [JakobGille](https://freesound.org/people/JakobGille/sounds/693772/), one strike
+  repeated to toll three times
 - Moktak: composite from [jonopodmore](https://freesound.org/people/jonopodmore/sounds/607215/)
 - Clappers: [bergentroll](https://freesound.org/people/bergentroll/sounds/717371/)
 - Beep: generated (groups of three short 1 kHz tones), not a sample

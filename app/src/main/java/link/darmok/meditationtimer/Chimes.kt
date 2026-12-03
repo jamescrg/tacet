@@ -42,8 +42,10 @@ val CHIMES = listOf(
     // The harsh first instant of the strike is turned down. A rounder alternate take is kept,
     // unused, in extras/keisu_alt.ogg.
     Chime("keisu", "Keisu", R.raw.keisu, maxVolume = 0.12f),
-    // A single small church bell in Graz, struck once (about 390 Hz, with the minor-third
-    // overtone of a Western cast bell). Recorded quietly and brought up to the others' level.
+    // A single small church bell in Graz (about 390 Hz, with the minor-third overtone of a
+    // Western cast bell). Recorded quietly and brought up to the others' level. The recording
+    // is of one strike, kept in extras/bell_chapel_once.ogg; here it tolls three times, two
+    // and a half seconds apart, each strike ringing on under the next.
     Chime("bell_chapel", "Chapel Bell", R.raw.bell_chapel, maxVolume = 0.5f),
     Chime("moktak", "Moktak (long)", R.raw.moktak),
     Chime("moktak_short", "Moktak (short)", R.raw.moktak_short),
