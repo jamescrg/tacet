@@ -948,7 +948,7 @@ private fun AppButton(
         interactions.interactions.collectLatest {
             when (it) {
                 is PressInteraction.Press -> fill.snapTo(1f)
-                is PressInteraction.Release, is PressInteraction.Cancel -> fill.animateTo(0f, tween(250))
+                is PressInteraction.Release, is PressInteraction.Cancel -> fill.animateTo(0f, tween(450))
             }
         }
     }
@@ -957,7 +957,7 @@ private fun AppButton(
             .alpha(if (enabled) 1f else 0.35f)
             .heightIn(min = 48.dp)
             .clip(ControlShape)
-            .drawBehind { drawRect(p.btnBg, alpha = fill.value) }
+            .drawBehind { drawRect(p.btnHover, alpha = fill.value) }
             .border(1.dp, p.border, ControlShape)
             .clickable(
                 interactionSource = interactions, indication = null,

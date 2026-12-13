@@ -7,6 +7,7 @@
     --bg-dim: #232A2E;
     --fg: #D3C6AA;
     --btn-bg: #3D484D;
+    --btn-pressed: #475258;
     --modal-bg: #343F44;
     --border: #505C60;
     color-scheme: dark;
@@ -18,6 +19,7 @@
     --bg-dim: #DDCFB1;
     --fg: #2D353B;
     --btn-bg: #C3B89F;
+    --btn-pressed: #B9AF99;
     --modal-bg: #CCC0A5;
     --border: #ADA38E;
     color-scheme: light;
@@ -316,11 +318,11 @@ button:focus-visible,
 /* A pressed button fills in at once, and lets the fill fade when the finger lifts. Not while a
    touch is only bringing the faded controls back: that touch presses nothing. */
 .button {
-    transition: background-color 0.25s;
+    transition: background-color 0.45s;
 }
 
 :root:not(.waking) .button:active:not(:disabled) {
-    background: var(--btn-bg);
+    background: var(--btn-pressed);
     transition: none;
 }
 
