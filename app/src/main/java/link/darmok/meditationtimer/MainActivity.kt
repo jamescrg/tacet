@@ -83,6 +83,8 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInRoot
@@ -131,6 +133,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -937,13 +940,29 @@ private fun AppButton(
     fontSize: androidx.compose.ui.unit.TextUnit = 16.sp,
 ) {
     val p = LocalPalette.current
+    // A pressed button fills in at once, and lets the fill fade when the finger lifts. Even the
+    // quickest tap shows, since the fill is set off by the press itself and then left to fade.
+    val interactions = remember { MutableInteractionSource() }
+    val fill = remember { Animatable(0f) }
+    LaunchedEffect(interactions) {
+        interactions.interactions.collectLatest {
+            when (it) {
+                is PressInteraction.Press -> fill.snapTo(1f)
+                is PressInteraction.Release, is PressInteraction.Cancel -> fill.animateTo(0f, tween(250))
+            }
+        }
+    }
     Box(
         modifier
             .alpha(if (enabled) 1f else 0.35f)
             .heightIn(min = 48.dp)
             .clip(ControlShape)
+            .drawBehind { drawRect(p.btnBg, alpha = fill.value) }
             .border(1.dp, p.border, ControlShape)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .clickable(
+                interactionSource = interactions, indication = null,
+                enabled = enabled, role = Role.Button, onClick = onClick,
+            )
             .padding(horizontal = 20.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {

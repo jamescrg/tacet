@@ -313,6 +313,17 @@ button:focus-visible,
     font-size: 18px;
 }
 
+/* A pressed button fills in at once, and lets the fill fade when the finger lifts. Not while a
+   touch is only bringing the faded controls back: that touch presses nothing. */
+.button {
+    transition: background-color 0.25s;
+}
+
+:root:not(.waking) .button:active:not(:disabled) {
+    background: var(--btn-bg);
+    transition: none;
+}
+
 /* A disabled button stays in place, muted, and ignores taps. */
 .button:disabled {
     opacity: 0.35;

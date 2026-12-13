@@ -123,10 +123,13 @@ let down = null;
 
 document.addEventListener('pointerdown', (e) => {
     swallow = !controlsVisible;
+    document.documentElement.classList.toggle('waking', swallow);
     sideways = false;
     down = { id: e.pointerId, x: e.clientX, y: e.clientY };
     showControls();
 }, true);
+// An iPhone shows a button as pressed (:active) only on a page that listens for touches.
+document.addEventListener('touchstart', () => {}, { passive: true });
 document.addEventListener('pointermove', (e) => {
     if (!down || e.pointerId !== down.id) return;
     const dx = Math.abs(e.clientX - down.x), dy = Math.abs(e.clientY - down.y);
