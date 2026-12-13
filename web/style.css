@@ -318,7 +318,8 @@ button:focus-visible,
 /* A pressed button fills in at once, and lets the fill fade when the finger lifts. Not while a
    touch is only bringing the faded controls back: that touch presses nothing. */
 .button {
-    transition: background-color 0.45s;
+    /* The curve is the Android app's (its tween's default, fast out, slow in). */
+    transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 :root:not(.waking) .button:active:not(:disabled) {
