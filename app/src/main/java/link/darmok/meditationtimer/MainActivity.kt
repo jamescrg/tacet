@@ -940,15 +940,15 @@ private fun AppButton(
     fontSize: androidx.compose.ui.unit.TextUnit = 16.sp,
 ) {
     val p = LocalPalette.current
-    // A pressed button fills in at once, and lets the fill fade when the finger lifts. Even the
-    // quickest tap shows, since the fill is set off by the press itself and then left to fade.
+    // A pressed button's border brightens at once, and fades back when the finger lifts. Even the
+    // quickest tap shows, since it is set off by the press itself and then left to fade.
     val interactions = remember { MutableInteractionSource() }
-    val fill = remember { Animatable(0f) }
+    val press = remember { Animatable(0f) }
     LaunchedEffect(interactions) {
         interactions.interactions.collectLatest {
             when (it) {
-                is PressInteraction.Press -> fill.snapTo(1f)
-                is PressInteraction.Release, is PressInteraction.Cancel -> fill.animateTo(0f, tween(450))
+                is PressInteraction.Press -> press.snapTo(1f)
+                is PressInteraction.Release, is PressInteraction.Cancel -> press.animateTo(0f, tween(450))
             }
         }
     }
@@ -957,8 +957,7 @@ private fun AppButton(
             .alpha(if (enabled) 1f else 0.35f)
             .heightIn(min = 48.dp)
             .clip(ControlShape)
-            .drawBehind { drawRect(p.btnHover, alpha = fill.value) }
-            .border(1.dp, p.border, ControlShape)
+            .border(1.dp, androidx.compose.ui.graphics.lerp(p.border, p.fg, 0.45f * press.value), ControlShape)
             .clickable(
                 interactionSource = interactions, indication = null,
                 enabled = enabled, role = Role.Button, onClick = onClick,

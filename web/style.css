@@ -7,7 +7,6 @@
     --bg-dim: #232A2E;
     --fg: #D3C6AA;
     --btn-bg: #3D484D;
-    --btn-pressed: #475258;
     --modal-bg: #343F44;
     --border: #505C60;
     color-scheme: dark;
@@ -19,7 +18,6 @@
     --bg-dim: #DDCFB1;
     --fg: #2D353B;
     --btn-bg: #C3B89F;
-    --btn-pressed: #B9AF99;
     --modal-bg: #CCC0A5;
     --border: #ADA38E;
     color-scheme: light;
@@ -315,15 +313,15 @@ button:focus-visible,
     font-size: 18px;
 }
 
-/* A pressed button fills in at once, and lets the fill fade when the finger lifts. Not while a
+/* A pressed button's border brightens at once, and fades back when the finger lifts. Not while a
    touch is only bringing the faded controls back: that touch presses nothing. */
 .button {
     /* The curve is the Android app's (its tween's default, fast out, slow in). */
-    transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 :root:not(.waking) .button:active:not(:disabled) {
-    background: var(--btn-pressed);
+    border-color: color-mix(in srgb, var(--border), var(--fg) 45%);
     transition: none;
 }
 
